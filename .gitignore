@@ -1,0 +1,36 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Build output
+/bin/
+/main
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Local config overrides
+*.local.yaml
+*.local.yml
+
+# Vendor (optional, if not committing vendor)
+# /vendor/
+
+# Сгенерированная схема БД (только для справки, не для коммита)
+schema.sql
+
+# werf
+.helm/charts/
+.werf_secret_key
+
+
+# OS generated files
+.DS_Store
+.DS_Store?

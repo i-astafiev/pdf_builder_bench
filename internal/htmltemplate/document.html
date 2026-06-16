@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Документ {{ .Number }}</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 16mm 14mm 18mm;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            color: #111;
+            font-family: Arial, sans-serif;
+            font-size: 10pt;
+            line-height: 1.35;
+        }
+
+        h1 {
+            margin: 0 0 14px;
+            font-size: 16pt;
+            text-align: center;
+        }
+
+        h2 {
+            margin: 20px 0 8px;
+            font-size: 12pt;
+        }
+
+        .meta, .parties, .signatures {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .meta td, .parties td, .signatures td {
+            padding: 4px 8px;
+            vertical-align: top;
+        }
+
+        .parties td {
+            width: 50%;
+            border: 1px solid #777;
+        }
+
+        .items {
+            width: 100%;
+            margin-top: 14px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .items thead {
+            display: table-header-group;
+        }
+
+        .items tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .items th, .items td {
+            padding: 5px 6px;
+            border: 1px solid #555;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        .items th {
+            background: #eee;
+            text-align: left;
+        }
+
+        .num { width: 6%; text-align: center; }
+        .name { width: 22%; }
+        .description { width: 38%; white-space: pre-line; }
+        .qty { width: 8%; text-align: right; }
+        .money { width: 13%; text-align: right; white-space: nowrap; }
+
+        .totals {
+            width: 42%;
+            margin: 12px 0 0 auto;
+            border-collapse: collapse;
+        }
+
+        .totals td {
+            padding: 4px 6px;
+            border-bottom: 1px solid #aaa;
+        }
+
+        .totals td:last-child {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .terms li { margin-bottom: 6px; }
+
+        .signatures {
+            margin-top: 28px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .signature-line {
+            display: inline-block;
+            width: 150px;
+            margin-top: 28px;
+            border-bottom: 1px solid #111;
+        }
+    </style>
+</head>
+<body>
+<h1>Договор № {{ .Number }}</h1>
+
+<table class="meta">
+    <tr>
+        <td>Дата: {{ formatDate .Date }}</td>
+        <td style="text-align:right">Санкт-Петербург</td>
+    </tr>
+</table>
+
+<table class="parties">
+    <tr>
+        <td>
+            <strong>Исполнитель</strong><br>
+            {{ .Seller.Name }}<br>
+            ИНН {{ .Seller.INN }}, КПП {{ .Seller.KPP }}<br>
+            {{ .Seller.Address }}<br>
+            {{ .Seller.Bank }}<br>
+            р/с {{ .Seller.Account }}
+        </td>
+        <td>
+            <strong>Заказчик</strong><br>
+            {{ .Buyer.Name }}<br>
+            ИНН {{ .Buyer.INN }}, КПП {{ .Buyer.KPP }}<br>
+            {{ .Buyer.Address }}<br>
+            {{ .Buyer.Bank }}<br>
+            р/с {{ .Buyer.Account }}
+        </td>
+    </tr>
+</table>
+
+<h2>1. Предмет договора</h2>
+<p>Исполнитель оказывает услуги по перечню ниже. Количество строк зависит от данных, переданных в шаблон.</p>
+
+<table class="items">
+    <thead>
+    <tr>
+        <th class="num">№</th>
+        <th class="name">Наименование</th>
+        <th class="description">Описание</th>
+        <th class="qty">Кол-во</th>
+        <th class="money">Цена</th>
+        <th class="money">Сумма</th>
+    </tr>
+    </thead>
+    <tbody>
+    {{ range .Items }}
+    <tr>
+        <td class="num">{{ .Number }}</td>
+        <td class="name">{{ .Name }}</td>
+        <td class="description">{{ .Description }}</td>
+        <td class="qty">{{ .Quantity }}</td>
+        <td class="money">{{ money .Price }}</td>
+        <td class="money">{{ money .Total }}</td>
+    </tr>
+    {{ end }}
+    </tbody>
+</table>
+
+<table class="totals">
+    <tr><td>Сумма без выделения НДС</td><td>{{ money .Subtotal }}</td></tr>
+    <tr><td>В том числе НДС 20%</td><td>{{ money .Tax }}</td></tr>
+    <tr><td><strong>Итого</strong></td><td><strong>{{ money .Total }}</strong></td></tr>
+</table>
+
+<h2>2. Условия</h2>
+<ol class="terms">
+    {{ range .Terms }}<li>{{ . }}</li>{{ end }}
+</ol>
+
+<table class="signatures">
+    <tr>
+        <td>
+            <strong>Исполнитель</strong><br>
+            <span class="signature-line"></span> / ____________
+        </td>
+        <td>
+            <strong>Заказчик</strong><br>
+            <span class="signature-line"></span> / ____________
+        </td>
+    </tr>
+</table>
+</body>
+</html>
