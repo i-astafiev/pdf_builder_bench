@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Счет на оплату № 125</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Liberation Sans", Arial, sans-serif;
+            font-size: 9pt;
+            line-height: 1.25;
+            color: #000;
+        }
+
+        h1 {
+            margin: 0 0 5mm;
+            font-size: 16pt;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        p {
+            margin: 0 0 1.5mm;
+        }
+
+        .party-address {
+            margin-bottom: 2.5mm;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        td,
+        th {
+            border: 0.25mm solid #555;
+            padding: 1.4mm;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+        }
+
+        .bank-table {
+            margin-top: 3mm;
+            margin-bottom: 4mm;
+        }
+
+        .bank-table col:first-child {
+            width: 26.67%;
+        }
+
+        .bank-table col:last-child {
+            width: 73.33%;
+        }
+
+        .bank-table th {
+            background: #e7e6e6;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .items-table {
+            margin-bottom: 0;
+        }
+
+        .items-table col:nth-child(1) {
+            width: 6.66%;
+        }
+
+        .items-table col:nth-child(2) {
+            width: 43.34%;
+        }
+
+        .items-table col:nth-child(3) {
+            width: 10%;
+        }
+
+        .items-table col:nth-child(4) {
+            width: 12.22%;
+        }
+
+        .items-table col:nth-child(5) {
+            width: 13.89%;
+        }
+
+        .items-table col:nth-child(6) {
+            width: 13.89%;
+        }
+
+        .items-table thead {
+            display: table-header-group;
+        }
+
+        .items-table thead th {
+            background: #d9eaf7;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .items-table tbody tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .item-name {
+            text-align: left;
+        }
+
+        .item-description {
+            margin-top: 1mm;
+            font-size: 8pt;
+            line-height: 1.25;
+            white-space: pre-line;
+        }
+
+        .totals-table {
+            margin-left: auto;
+            margin-bottom: 4mm;
+        }
+
+        .totals-table col:first-child {
+            width: 69.45%;
+        }
+
+        .totals-table col:last-child {
+            width: 30.55%;
+        }
+
+        .totals-table td {
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .purpose {
+            margin-bottom: 4mm;
+            white-space: pre-line;
+        }
+
+        .qr-table {
+            margin-bottom: 8mm;
+        }
+
+        .qr-table col:first-child {
+            width: 69.45%;
+        }
+
+        .qr-table col:last-child {
+            width: 30.55%;
+        }
+
+        .qr-table td {
+            border: none;
+        }
+
+        .qr-description {
+            font-size: 10pt;
+            font-weight: 700;
+            vertical-align: middle;
+        }
+
+        .qr-description span {
+            display: block;
+            margin-top: 4mm;
+            font-size: 9pt;
+        }
+
+        .qr-cell {
+            text-align: center;
+        }
+
+        .qr-cell img {
+            display: inline-block;
+            width: 42mm;
+            height: 42mm;
+            object-fit: contain;
+        }
+
+        .signature {
+            margin-bottom: 2mm;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+<h1>СЧЕТ НА ОПЛАТУ № 125 от 2026-06-15 00:00:00 &#43;0000 UTC</h1>
+
+<p>
+    <strong>Поставщик:</strong>
+    ООО «Исполнитель», ИНН 7812345678, КПП 781201001
+</p>
+<p class="party-address">197000, Санкт-Петербург, Большой проспект, дом 1</p>
+
+<p>
+    <strong>Покупатель:</strong>
+    ООО «Заказчик», ИНН 7701234567, КПП 770101001
+</p>
+<p class="party-address">101000, Москва, улица Примерная, дом 10</p>
+
+<table class="bank-table">
+    <colgroup>
+        <col>
+        <col>
+    </colgroup>
+    <tbody>
+    <tr>
+        <th>Банк получателя</th>
+        <td>АО «Банк»</td>
+    </tr>
+    <tr>
+        <th>Расчетный счет</th>
+        <td>40702810100000000001</td>
+    </tr>
+    <tr>
+        <th>БИК</th>
+        <td>044030001</td>
+    </tr>
+    <tr>
+        <th>Корр. счет</th>
+        <td>30101810100000000001</td>
+    </tr>
+    </tbody>
+</table>
+
+<table class="items-table">
+    <colgroup>
+        <col>
+        <col>
+        <col>
+        <col>
+        <col>
+        <col>
+    </colgroup>
+
+    <thead>
+    <tr>
+        <th>№</th>
+        <th>Наименование</th>
+        <th>Кол-во</th>
+        <th>Ед.</th>
+        <th>Цена</th>
+        <th>Сумма</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+    <tr>
+        <td class="center">125</td>
+        <td class="center">Услуга №125</td>
+        <td class="center">1</td>
+        <td class="center">RUB</td>
+        <td class="right">12500000</td>
+        <td class="right">12500000</td>
+    </tr>
+    
+    </tbody>
+</table>
+
+<table class="totals-table">
+    <colgroup>
+        <col>
+        <col>
+    </colgroup>
+    <tbody>
+    <tr>
+        <td>Итого:</td>
+        <td>12500000</td>
+    </tr>
+    <tr>
+        <td>В том числе НДС:</td>
+        <td>2083333</td>
+    </tr>
+    <tr>
+        <td>Всего к оплате:</td>
+        <td>12500000</td>
+    </tr>
+    </tbody>
+</table>
+
+<p class="purpose">
+    <strong>Назначение платежа:</strong> Оплата услуг по договору № ДГ-2026-00125. В том числе НДС 20%.
+</p>
+
+<table class="qr-table">
+    <colgroup>
+        <col>
+        <col>
+    </colgroup>
+    <tbody>
+    <tr>
+        <td class="qr-description">
+            Оплата по QR-коду
+            <span>
+                        QR содержит платежные реквизиты и назначение платежа.
+                    </span>
+        </td>
+        <td class="qr-cell">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEAAQMAAABmvDolAAAABlBMVEX///8AAABVwtN&#43;AAAEuklEQVR42uyZMW7zMBKFH8GCXXgBQ7qGCwG8kkt1ZMfSVxKgwteg4AuMOxYE32JkJ/&#43;/dWwVuz&#43;LBFE&#43;G5RmOPPeCP/W/9cyJPOVY8PZQQzrHP12Z3VCcjkIKLDJy8b1ltlhlzk&#43;tmZzlgJ7FLBxTR4Fk6P3G2/p8uiWNepn3gdk8WML1YmMvFF0K2k&#43;Gkjc2ACQrDEZcnHEgUCBzQmbBt/7Ym9Mes1V/BWsTwN7TvrhNJ1neWzrLV&#43;/htM0z/&#43;dtL8BdDkR2JVJWCyrf2wkk/x1/D4MmLL/axhXJupKYDlNiGR/PajPA1zbfIEe/xkyhAr/6HaJmSyvEvRrQG89&#43;q0FUmRcQsKjnGyuHDAdBmCKAnNvLonheiNNGZmz4DiAzaYLYckMbusyX1hOlknG71h8HABsc1eyTC5RjJZBz2JT5Lg1vAmYQr3sWPXsU6jozw0BYTkGMD0s7iodODs&#43;Oly&#43;stjmsi9m/4IDAIzryqvfa6w8iq3x&#43;jXAMvmtPO/i98AwacoNdnHVyzBhhp5DAGV4huIAQOubSD/ZCnJT/cBi1zR7w3YQYLYFjijjeqt4lMlV3wdgBl97PQCAWckrhtOEWb7MesvpUcZFn9craX8PjOsyez/sv8Ro92RHqDPHMuEY4KmjRNsK6fsU9oaiPwfzl9D6MLAgXmnuvCViCAsuLGObncfIdwEr68XzvpxnMdtaEWFaqNBCcxCg&#43;5qjkM3Ra7uO1HOI6MdtPQow60ptalyicNNLWuWAn7P5ecBwmSL9xuYSnzpRRVXO/hmrNwC7XhTptoUsnrxl0V46R/JVaQ8AhrCoLbi3s1NVvMTUB9VRYoo9CDAlrPmKsYQbxWuC&#43;kexzEm2Z3P/PQCzLo7ST4GE7mG&#43;sNs2q/f8TrmPAwjkVbZ7O0f/IG&#43;k4GRZVdbgKGCanPhuyeq7aa7um/xjgt4AqFiglJOtTuVpSMBg1&#43;RkL3mHAKarZJDBLuHZNxO43dfkML7cwecBqCG4aNpDnxfO8YqxWdKbwwBTQosiLHAUjAucAiEn&#43;XEovwWAySZQT3eEV1OfvEbESRlfaf95QEXhRUyZXKbZeKvg1kJy2l5xELBXWt/tWh13xy0dJ5vm72nSGwDtm/BjsxXCrZ1nvIZmZTgKMNti68XrH5r9CBVUF5R3dXMQUKZpvsgwLiF7z3WJmg82p90xHAMAYa0RI9sZgmE6z1GG0w7gXcC4thkcYG&#43;ZYtYl0my7BxjLYQBga6RpU6jCrlWu7xOmbz92DACXtKS5DN9DdRRzZ04/OurXgOmB1at&#43;WGY&#43;9fBja1MkyndD&#43;Tiw6zJIP03nqCaouit5X2bn/9SHAwDmK9jgkjwb60PTnvJXlfswsKulCN0k8DUubteJTE62Pr0LaHafggdWIVnnC7c7VSZ1HATsOcldOmVhsbd0&#43;RrJXOVn/vBxYJ9Xa2&#43;fQsZDZTOo3t/Ja9TzBqDAJvix4OxUFdef3v1TzD8PbFwzub8B8Yas8dqH0&#43;TStyo&#43;CNhnlmGZfTfqOjG2aYYGZjkQALZ7w&#43;zFPC/d27xnK94D7LGAubeQpA&#43;WFX1AyJl9/PNe78OA5iRZEG5JVbFL8VFGpui/NczngX/rf2f9JwAA///sgkLZryxFAQAAAABJRU5ErkJggg==" alt="QR-код для оплаты">
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p class="signature">
+    Руководитель ____________________ / И. И. Иванов /
+</p>
+<p class="signature">
+    Бухгалтер&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;____________________ / А. А. Петрова /
+</p>
+</body>
+</html>

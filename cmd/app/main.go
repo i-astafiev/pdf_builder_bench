@@ -14,16 +14,16 @@ import (
 )
 
 func main() {
-	rows := 10
+	//rows := 10
 	outDir := "output"
 
-	renderer, err := htmltemplate.New()
+	renderer, err := htmltemplate.NewInvoice()
 	if err != nil {
 		log.Fatalf("create HTML renderer: %v", err)
 	}
 
-	data := document.Sample(rows)
-	html, err := renderer.Render(data)
+	data := document.SampleInvoice()
+	html, err := renderer.RenderInvoice(data)
 	if err != nil {
 		log.Fatalf("render HTML: %v", err)
 	}
@@ -32,7 +32,7 @@ func main() {
 		log.Fatalf("create output directory: %v", err)
 	}
 
-	htmlPath := filepath.Join(outDir, fmt.Sprintf("document-%d-rows.html", rows))
+	htmlPath := filepath.Join(outDir, fmt.Sprintf("invoice-%d-rows.html", "1"))
 	if err := os.WriteFile(htmlPath, html, 0o644); err != nil {
 		log.Fatalf("write HTML preview: %v", err)
 	}
@@ -40,9 +40,9 @@ func main() {
 
 	generators := []pdf.DocumentGenerator{
 		pdf.NewMaroto(),
-		pdf.NewGxPDF(),
+		//pdf.NewGxPDF(),
 		pdf.NewHTMLDocumentGenerator(renderer, pdf.NewFolio()),
-		pdf.NewHTMLDocumentGenerator(renderer, pdf.NewBagme()),
+		//pdf.NewHTMLDocumentGenerator(renderer, pdf.NewBagme()),
 		pdf.NewHTMLDocumentGenerator(renderer, pdf.NewChrome("")),
 		pdf.NewHTMLDocumentGenerator(renderer, pdf.NewGotenberg("")),
 		pdf.NewHTMLDocumentGenerator(renderer, pdf.NewLibreOffice("")),
@@ -59,10 +59,10 @@ func main() {
 		ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 		filename := filepath.Join(
 			outDir,
-			fmt.Sprintf("document-%d-rows-%s.pdf", rows, generator.Name()),
+			fmt.Sprintf("document-%d-rows-%s.pdf", "1", generator.Name()),
 		)
 
-		err := pdf.GenerateDocumentToFile(ctx, generator, data, filename)
+		err := pdf.GenerateInvoiceToFile(ctx, generator, data, filename)
 		cancel()
 		if err != nil {
 			log.Printf("ошибка %s: %v", generator.Name(), err)

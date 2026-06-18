@@ -410,4 +410,111 @@ Process finished with the exit code 0
 
 ```
 
+Результаты Invoice из docx 
+```
+goos: darwin
+goarch: arm64
+pkg: pdf_builder_bench
+cpu: Apple M1
+BenchmarkDocXToPDF
+BenchmarkDocXToPDF/марото
+BenchmarkDocXToPDF/марото/docs_1
+BenchmarkDocXToPDF/марото/docs_1-8        	      74	  15929408 ns/op	        39.07 KiB/pdf	13775171 B/op	   52735 allocs/op
+BenchmarkDocXToPDF/марото/docs_5
+BenchmarkDocXToPDF/марото/docs_5-8        	      14	  77207071 ns/op	        39.07 KiB/pdf	68875546 B/op	  263672 allocs/op
+BenchmarkDocXToPDF/марото/docs_10
+BenchmarkDocXToPDF/марото/docs_10-8       	       7	 155576113 ns/op	        39.07 KiB/pdf	137752260 B/op	  527359 allocs/op
+BenchmarkDocXToPDF/марото/docs_50
+BenchmarkDocXToPDF/марото/docs_50-8       	       2	 772880375 ns/op	        39.07 KiB/pdf	688752600 B/op	 2636697 allocs/op
+BenchmarkDocXToPDF/готенберг
+BenchmarkDocXToPDF/готенберг/docs_1
+BenchmarkDocXToPDF/готенберг/docs_1-8                  	       4	 477138521 ns/op	        58.15 KiB/pdf	 8336806 B/op	   55910 allocs/op
+BenchmarkDocXToPDF/готенберг/docs_5
+BenchmarkDocXToPDF/готенберг/docs_5-8                  	       1	1634385209 ns/op	        58.15 KiB/pdf	41531832 B/op	  279527 allocs/op
+BenchmarkDocXToPDF/готенберг/docs_10
+BenchmarkDocXToPDF/готенберг/docs_10-8                 	       1	3430172792 ns/op	        58.15 KiB/pdf	82693256 B/op	  558980 allocs/op
+BenchmarkDocXToPDF/готенберг/docs_50
+BenchmarkDocXToPDF/готенберг/docs_50-8                 	       1	17717813958 ns/op	        58.15 KiB/pdf	411813912 B/op	 2794909 allocs/op
+BenchmarkDocXToPDF/либреоффис
+BenchmarkDocXToPDF/либреоффис/docs_1
+BenchmarkDocXToPDF/либреоффис/docs_1-8                 	       1	6014335375 ns/op	        89.12 KiB/pdf	 8300256 B/op	   56682 allocs/op
+BenchmarkDocXToPDF/либреоффис/docs_5
+BenchmarkDocXToPDF/либреоффис/docs_5-8                 	       1	16567511042 ns/op	        89.12 KiB/pdf	41356512 B/op	  283398 allocs/op
+BenchmarkDocXToPDF/либреоффис/docs_10
+BenchmarkDocXToPDF/либреоффис/docs_10-8                	       1	31847630458 ns/op	        89.12 KiB/pdf	82261288 B/op	  566694 allocs/op
+BenchmarkDocXToPDF/либреоффис/docs_50
+BenchmarkDocXToPDF/либреоффис/docs_50-8                	       1	159250775917 ns/op	        89.12 KiB/pdf	409414672 B/op	 2833557 allocs/op
+PASS
+```
+
+
+Результаты Invoice из html
+```
+goos: darwin
+goarch: arm64
+pkg: pdf_builder_bench
+cpu: Apple M1
+BenchmarkDocXToPDF
+BenchmarkDocXToPDF/марото
+BenchmarkDocXToPDF/марото/docs_1
+BenchmarkDocXToPDF/марото/docs_1-8        	      74	  15929408 ns/op	        39.07 KiB/pdf	13775171 B/op	   52735 allocs/op
+BenchmarkDocXToPDF/марото/docs_5
+BenchmarkDocXToPDF/марото/docs_5-8        	      14	  77207071 ns/op	        39.07 KiB/pdf	68875546 B/op	  263672 allocs/op
+BenchmarkDocXToPDF/марото/docs_10
+BenchmarkDocXToPDF/марото/docs_10-8       	       7	 155576113 ns/op	        39.07 KiB/pdf	137752260 B/op	  527359 allocs/op
+BenchmarkDocXToPDF/марото/docs_50
+BenchmarkDocXToPDF/марото/docs_50-8       	       2	 772880375 ns/op	        39.07 KiB/pdf	688752600 B/op	 2636697 allocs/op
+BenchmarkDocXToPDF/готенберг
+BenchmarkDocXToPDF/готенберг/docs_1
+BenchmarkDocXToPDF/готенберг/docs_1-8                  	       4	 477138521 ns/op	        58.15 KiB/pdf	 8336806 B/op	   55910 allocs/op
+BenchmarkDocXToPDF/готенберг/docs_5
+BenchmarkDocXToPDF/готенберг/docs_5-8                  	       1	1634385209 ns/op	        58.15 KiB/pdf	41531832 B/op	  279527 allocs/op
+BenchmarkDocXToPDF/готенберг/docs_10
+BenchmarkDocXToPDF/готенберг/docs_10-8                 	       1	3430172792 ns/op	        58.15 KiB/pdf	82693256 B/op	  558980 allocs/op
+BenchmarkDocXToPDF/готенберг/docs_50
+BenchmarkDocXToPDF/готенберг/docs_50-8                 	       1	17717813958 ns/op	        58.15 KiB/pdf	411813912 B/op	 2794909 allocs/op
+BenchmarkDocXToPDF/либреоффис
+BenchmarkDocXToPDF/либреоффис/docs_1
+BenchmarkDocXToPDF/либреоффис/docs_1-8                 	       1	6014335375 ns/op	        89.12 KiB/pdf	 8300256 B/op	   56682 allocs/op
+BenchmarkDocXToPDF/либреоффис/docs_5
+BenchmarkDocXToPDF/либреоффис/docs_5-8                 	       1	16567511042 ns/op	        89.12 KiB/pdf	41356512 B/op	  283398 allocs/op
+BenchmarkDocXToPDF/либреоффис/docs_10
+BenchmarkDocXToPDF/либреоффис/docs_10-8                	       1	31847630458 ns/op	        89.12 KiB/pdf	82261288 B/op	  566694 allocs/op
+BenchmarkDocXToPDF/либреоффис/docs_50
+BenchmarkDocXToPDF/либреоффис/docs_50-8                	       1	159250775917 ns/op	        89.12 KiB/pdf	409414672 B/op	 2833557 allocs/op
+PASS
+```
+
+
+```
+BenchmarkInvoiceToPDF/готенберг
+BenchmarkInvoiceToPDF/готенберг/docs_1
+BenchmarkInvoiceToPDF/готенберг/docs_1-8                  	       8	 125124391 ns/op	        36.55 KiB/pdf	 2075792 B/op	   21373 allocs/op
+BenchmarkInvoiceToPDF/готенберг/docs_5
+BenchmarkInvoiceToPDF/готенберг/docs_5-8                  	       2	 615052396 ns/op	        36.55 KiB/pdf	10441180 B/op	  106877 allocs/op
+BenchmarkInvoiceToPDF/готенберг/docs_10
+BenchmarkInvoiceToPDF/готенберг/docs_10-8                 	       1	1309547042 ns/op	        36.55 KiB/pdf	20783896 B/op	  213746 allocs/op
+BenchmarkInvoiceToPDF/готенберг/docs_50
+BenchmarkInvoiceToPDF/готенберг/docs_50-8                 	       1	6546346917 ns/op	        36.55 KiB/pdf	104038704 B/op	 1068787 allocs/op
+BenchmarkInvoiceToPDF/либреоффис
+BenchmarkInvoiceToPDF/либреоффис/docs_1
+BenchmarkInvoiceToPDF/либреоффис/docs_1-8                 	       1	3920457709 ns/op	        53.88 KiB/pdf	 2113840 B/op	   22140 allocs/op
+BenchmarkInvoiceToPDF/либреоффис/docs_5
+BenchmarkInvoiceToPDF/либреоффис/docs_5-8                 	       1	14052631834 ns/op	        53.88 KiB/pdf	10564688 B/op	  110691 allocs/op
+BenchmarkInvoiceToPDF/либреоффис/docs_10
+BenchmarkInvoiceToPDF/либреоффис/docs_10-8                	       1	27814801125 ns/op	        53.88 KiB/pdf	21126592 B/op	  221375 allocs/op
+BenchmarkInvoiceToPDF/либреоффис/docs_50
+BenchmarkInvoiceToPDF/либреоффис/docs_50-8                	       1	140976484959 ns/op	        53.88 KiB/pdf	105646648 B/op	 1106905 allocs/op
+BenchmarkInvoiceToPDF/хром
+BenchmarkInvoiceToPDF/хром/docs_1
+BenchmarkInvoiceToPDF/хром/docs_1-8          	       1	9861830708 ns/op	        94.87 KiB/pdf	 2070312 B/op	   21535 allocs/op
+BenchmarkInvoiceToPDF/хром/docs_5
+BenchmarkInvoiceToPDF/хром/docs_5-8          	       1	12753039125 ns/op	        94.87 KiB/pdf	10254152 B/op	  106591 allocs/op
+BenchmarkInvoiceToPDF/хром/docs_10
+BenchmarkInvoiceToPDF/хром/docs_10-8 ————————— FAIL 10 из 10 попыток из-за нехватки памяти signal: killed: [37724:10710423:0618/072926.967231:ERROR:net/socket/ssl_client_socket_impl.cc:944] handshake failed; returned -1, SSL error code 1, net_error -3
+BenchmarkInvoiceToPDF/хром/docs_50
+BenchmarkInvoiceToPDF/хром/docs_50-8         	       1	125319862917 ns/op	        94.87 KiB/pdf	102518880 B/op	 1065836 allocs/op
+```
+
+
 

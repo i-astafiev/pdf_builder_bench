@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>Счет на оплату № {{ .Number }}</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 12mm 15mm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Liberation Sans", Arial, sans-serif;
+            font-size: 9pt;
+            line-height: 1.25;
+            color: #000;
+        }
+
+        h1 {
+            margin: 0 0 5mm;
+            font-size: 16pt;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        p {
+            margin: 0 0 1.5mm;
+        }
+
+        .party-address {
+            margin-bottom: 2.5mm;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        td,
+        th {
+            border: 0.25mm solid #555;
+            padding: 1.4mm;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+        }
+
+        .bank-table {
+            margin-top: 3mm;
+            margin-bottom: 4mm;
+        }
+
+        .bank-table col:first-child {
+            width: 26.67%;
+        }
+
+        .bank-table col:last-child {
+            width: 73.33%;
+        }
+
+        .bank-table th {
+            background: #e7e6e6;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .items-table {
+            margin-bottom: 0;
+        }
+
+        .items-table col:nth-child(1) {
+            width: 6.66%;
+        }
+
+        .items-table col:nth-child(2) {
+            width: 43.34%;
+        }
+
+        .items-table col:nth-child(3) {
+            width: 10%;
+        }
+
+        .items-table col:nth-child(4) {
+            width: 12.22%;
+        }
+
+        .items-table col:nth-child(5) {
+            width: 13.89%;
+        }
+
+        .items-table col:nth-child(6) {
+            width: 13.89%;
+        }
+
+        .items-table thead {
+            display: table-header-group;
+        }
+
+        .items-table thead th {
+            background: #d9eaf7;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .items-table tbody tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .right {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .item-name {
+            text-align: left;
+        }
+
+        .item-description {
+            margin-top: 1mm;
+            font-size: 8pt;
+            line-height: 1.25;
+            white-space: pre-line;
+        }
+
+        .totals-table {
+            margin-left: auto;
+            margin-bottom: 4mm;
+        }
+
+        .totals-table col:first-child {
+            width: 69.45%;
+        }
+
+        .totals-table col:last-child {
+            width: 30.55%;
+        }
+
+        .totals-table td {
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .purpose {
+            margin-bottom: 4mm;
+            white-space: pre-line;
+        }
+
+        .qr-table {
+            margin-bottom: 8mm;
+        }
+
+        .qr-table col:first-child {
+            width: 69.45%;
+        }
+
+        .qr-table col:last-child {
+            width: 30.55%;
+        }
+
+        .qr-table td {
+            border: none;
+        }
+
+        .qr-description {
+            font-size: 10pt;
+            font-weight: 700;
+            vertical-align: middle;
+        }
+
+        .qr-description span {
+            display: block;
+            margin-top: 4mm;
+            font-size: 9pt;
+        }
+
+        .qr-cell {
+            text-align: center;
+        }
+
+        .qr-cell img {
+            display: inline-block;
+            width: 42mm;
+            height: 42mm;
+            object-fit: contain;
+        }
+
+        .signature {
+            margin-bottom: 2mm;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+<h1>СЧЕТ НА ОПЛАТУ № {{ .Number }} от {{ .Date }}</h1>
+
+<p>
+    <strong>Поставщик:</strong>
+    {{ .SellerName }}, ИНН {{ .SellerINN }}, КПП {{ .SellerKPP }}
+</p>
+<p class="party-address">{{ .SellerAddress }}</p>
+
+<p>
+    <strong>Покупатель:</strong>
+    {{ .BuyerName }}, ИНН {{ .BuyerINN }}, КПП {{ .BuyerKPP }}
+</p>
+<p class="party-address">{{ .BuyerAddress }}</p>
+
+<table class="bank-table">
+    <colgroup>
+        <col>
+        <col>
+    </colgroup>
+    <tbody>
+    <tr>
+        <th>Банк получателя</th>
+        <td>{{ .SellerBank }}</td>
+    </tr>
+    <tr>
+        <th>Расчетный счет</th>
+        <td>{{ .SellerAccount }}</td>
+    </tr>
+    <tr>
+        <th>БИК</th>
+        <td>{{ .SellerBIK }}</td>
+    </tr>
+    <tr>
+        <th>Корр. счет</th>
+        <td>{{ .SellerCorrAccount }}</td>
+    </tr>
+    </tbody>
+</table>
+
+<table class="items-table">
+    <colgroup>
+        <col>
+        <col>
+        <col>
+        <col>
+        <col>
+        <col>
+    </colgroup>
+
+    <thead>
+    <tr>
+        <th>№</th>
+        <th>Наименование</th>
+        <th>Кол-во</th>
+        <th>Ед.</th>
+        <th>Цена</th>
+        <th>Сумма</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {{ range .Items }}
+    <tr>
+        <td class="center">{{ .Number }}</td>
+        <td class="center">{{ .Name }}</td>
+        <td class="center">{{ .Quantity }}</td>
+        <td class="center">RUB</td>
+        <td class="right">{{ .Price }}</td>
+        <td class="right">{{ .Total }}</td>
+    </tr>
+    {{ end }}
+    </tbody>
+</table>
+
+<table class="totals-table">
+    <colgroup>
+        <col>
+        <col>
+    </colgroup>
+    <tbody>
+    <tr>
+        <td>Итого:</td>
+        <td>{{ .PriceKopecks }}</td>
+    </tr>
+    <tr>
+        <td>В том числе НДС:</td>
+        <td>{{ .TaxKopecks }}</td>
+    </tr>
+    <tr>
+        <td>Всего к оплате:</td>
+        <td>{{ .TotalKopecks }}</td>
+    </tr>
+    </tbody>
+</table>
+
+<p class="purpose">
+    <strong>Назначение платежа:</strong> {{ .Purpose }}
+</p>
+
+<table class="qr-table">
+    <colgroup>
+        <col>
+        <col>
+    </colgroup>
+    <tbody>
+    <tr>
+        <td class="qr-description">
+            Оплата по QR-коду
+            <span>
+                        QR содержит платежные реквизиты и назначение платежа.
+                    </span>
+        </td>
+        <td class="qr-cell">
+            <img src="{{ .QR }}" alt="QR-код для оплаты">
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<p class="signature">
+    Руководитель ____________________ / {{ .DirectorName }} /
+</p>
+<p class="signature">
+    Бухгалтер&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;____________________ / {{ .AccountantName }} /
+</p>
+</body>
+</html>

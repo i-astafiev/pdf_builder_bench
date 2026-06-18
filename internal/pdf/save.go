@@ -37,6 +37,20 @@ func GenerateDocumentToFile(
 	return savePDF(generator.Name(), result, filename)
 }
 
+func GenerateInvoiceToFile(
+	ctx context.Context,
+	generator DocumentGenerator,
+	data document.Invoice,
+	filename string,
+) error {
+	result, err := generator.GenerateInvoice(ctx, data)
+	if err != nil {
+		return fmt.Errorf("generate PDF with %s: %w", generator.Name(), err)
+	}
+
+	return savePDF(generator.Name(), result, filename)
+}
+
 func savePDF(generatorName string, result []byte, filename string) error {
 	if !bytes.HasPrefix(result, []byte("%PDF-")) {
 		return fmt.Errorf("%s returned invalid PDF data", generatorName)

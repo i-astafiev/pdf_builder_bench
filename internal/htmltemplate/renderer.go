@@ -13,6 +13,9 @@ import (
 //go:embed document.html
 var files embed.FS
 
+//go:embed invoice.html
+var filesInvoice embed.FS
+
 type Renderer struct {
 	template *template.Template
 }
@@ -31,6 +34,31 @@ func New() (*Renderer, error) {
 	}
 
 	return &Renderer{template: tpl}, nil
+}
+
+func NewInvoice() (*Renderer, error) {
+	funcs := template.FuncMap{
+		"formatDate": func(value time.Time) string {
+			return value.Format("02.01.2006")
+		},
+		"money": formatMoney,
+	}
+
+	tpl, err := template.New("invoice.html").Funcs(funcs).ParseFS(filesInvoice, "invoice.html")
+	if err != nil {
+		return nil, fmt.Errorf("parse HTML template: %w", err)
+	}
+
+	return &Renderer{template: tpl}, nil
+}
+
+func (r *Renderer) RenderInvoice(data any) ([]byte, error) {
+	var out bytes.Buffer
+	if err := r.template.ExecuteTemplate(&out, "invoice.html", data); err != nil {
+		return nil, fmt.Errorf("execute HTML template: %w", err)
+	}
+
+	return out.Bytes(), nil
 }
 
 func (r *Renderer) Render(data any) ([]byte, error) {

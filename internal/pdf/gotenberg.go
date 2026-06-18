@@ -99,3 +99,49 @@ func (g *Gotenberg) Generate(ctx context.Context, html []byte) ([]byte, error) {
 	}
 	return result, nil
 }
+
+func (g *Gotenberg) GenerateOffice(ctx context.Context, docx []byte) ([]byte, error) {
+	if len(docx) == 0 {
+		return nil, errors.New("содержимое файла пусто")
+	}
+
+	var body bytes.Buffer
+	writer := multipart.NewWriter(&body)
+
+	// Создаём поле files с именем, которое Gotenberg ожидает
+	formFile, err := writer.CreateFormFile("files", "index.docx")
+	if err != nil {
+		return nil, fmt.Errorf("создание form-file: %w", err)
+	}
+	if _, err := formFile.Write(docx); err != nil {
+		return nil, fmt.Errorf("запись содержимого: %w", err)
+	}
+
+	if err := writer.Close(); err != nil {
+		return nil, fmt.Errorf("закрытие врайтера: %w", err)
+	}
+
+	//LibreOffice в Gotenberg
+	url := g.baseURL + "/forms/libreoffice/convert"
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, &body)
+	if err != nil {
+		return nil, fmt.Errorf("создание запроса: %w", err)
+	}
+	req.Header.Set("Content-Type", writer.FormDataContentType())
+
+	resp, err := g.client.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("выполнение запроса: %w", err)
+	}
+	defer resp.Body.Close()
+
+	result, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, fmt.Errorf("чтение ответа: %w", err)
+	}
+
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return nil, fmt.Errorf("готенберг вернул ошибку %s: %s", resp.Status, result)
+	}
+	return result, nil
+}
